@@ -1,1 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>19 Mayıs AR Projesi</title>
+    
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.2/dist/mindar-image-aframe.prod.js"></script>
+    
+    <style>
+        body { 
+            margin: 0; 
+            overflow: hidden; 
+        }
+        /* Ekrana dokunma uyarısı için tasarım */
+        #baslat-uyarisi {
+            position: fixed; 
+            top: 20px; 
+            left: 50%; 
+            transform: translateX(-50%);
+            z-index: 9999; 
+            background: rgba(0, 0, 0, 0.7); 
+            color: white;
+            padding: 15px 25px; 
+            border-radius: 10px; 
+            font-family: Arial, sans-serif;
+            text-align: center; 
+            width: 80%; 
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
 
+    <div id="baslat-uyarisi">
+        Kamerayı resme tutun.<br>
+        <strong>Videonun başlaması için ekrana bir kez dokunun!</strong>
+    </div>
+
+    <a-scene mindar-image="imageTargetSrc: ./resim_video/targets.mind;" 
+             color-space="sRGB" 
+             renderer="colorManagement: true, physicallyCorrectLights" 
+             vr-mode-ui="enabled: false" 
+             device-orientation-permission-ui="enabled: false">
+      
+      <a-assets>
+        <video id="ar-video" 
+               src="./resim_video/19_mayis.mp4" 
+               preload="auto" 
+               loop="true" 
+               crossorigin="anonymous" 
+               playsinline 
+               webkit-playsinline>
+        </video>
+      </a-assets>
+
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+      <a-entity mindar-image-target="targetIndex: 0">
+        <a-video src="#ar-video" width="1" height="0.56" position="0 0 0"></a-video>
+      </a-entity>
+      
+    </a-scene>
+
+    <script>
+      // Tarayıcılar otomatik sesli videoyu engellediği için ekrana dokunma şartı
+      document.body.addEventListener('click', function() {
+        var video = document.querySelector('#ar-video');
+        var uyari = document.getElementById('baslat-uyarisi');
+        
+        // Videoyu oynat
+        video.play();
+        // Uyarı yazısını gizle
+        uyari.style.display = 'none';
+      });
+    </script>
+
+</body>
+</html>
